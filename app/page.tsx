@@ -1,5 +1,6 @@
 import Image from "next/image";
 import DustBackdrop from "./_components/DustBackdrop";
+import SmoothScroll from "./_components/SmoothScroll";
 import {
   profile,
   featured,
@@ -115,6 +116,7 @@ export default function Home() {
         }}
       />
 
+      <SmoothScroll />
       <DustBackdrop />
 
       <div className="relative z-10 mx-auto max-w-3xl px-6 pb-28 pt-8">

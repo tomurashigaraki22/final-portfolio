@@ -136,8 +136,7 @@ export default function ParticleWord({
       presence.current = p * p * (3 - 2 * p); // smoothstep
     };
 
-    const draw = () => {
-      t += 0.006;
+    const paint = () => {
       ctx.clearRect(0, 0, w, h);
 
       const p = presence.current;
@@ -160,32 +159,39 @@ export default function ParticleWord({
         }
         ctx.globalAlpha = 1;
       }
+    };
 
-      raf = requestAnimationFrame(draw);
+    const loop = () => {
+      t += 0.006;
+      paint();
+      raf = requestAnimationFrame(loop);
     };
 
     build();
     measurePresence();
 
-    if (reduced) {
-      // Static: draw the settled word once, no loop.
-      presence.current = 1;
-      ctx.fillStyle = "#0a0a0a";
-      for (const g of particles) {
-        ctx.globalAlpha = g.alpha * peak;
-        ctx.fillRect(g.hx, g.hy, g.size, g.size);
-      }
-      ctx.globalAlpha = 1;
-    } else {
-      raf = requestAnimationFrame(draw);
-    }
+    // Paint immediately so the word is there before the first frame lands
+    // (rAF is throttled in background tabs).
+    paint();
 
-    const onScroll = () => measurePresence();
+    if (!reduced) raf = requestAnimationFrame(loop);
+
+    document.fonts?.ready.then(() => {
+      build();
+      measurePresence();
+      paint();
+    });
+
+    const onScroll = () => {
+      measurePresence();
+      if (reduced) paint();
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const ro = new ResizeObserver(() => {
       build();
       measurePresence();
+      paint();
     });
     ro.observe(host);
 
