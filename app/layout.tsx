@@ -12,9 +12,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Tomiwa Raphael — Fullstack & Blockchain Engineer";
+const description =
+  "8+ years shipping production systems across web, mobile and blockchain.";
+
 export const metadata: Metadata = {
-  title: "Tomiwa Raphael — Fullstack & Blockchain Engineer",
-  description: "8+ years shipping production systems across web, mobile and blockchain.",
+  // Required so the generated OG image resolves to an absolute URL.
+  metadataBase: new URL("https://portfolio.devtomiwa.site"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "Tomiwa Raphael",
+    locale: "en_NG",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    creator: "@dev_tomiwa",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
