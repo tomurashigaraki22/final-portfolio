@@ -1,4 +1,5 @@
 import Image from "next/image";
+import DustBackdrop from "./_components/DustBackdrop";
 import {
   profile,
   featured,
@@ -19,6 +20,18 @@ function Corners() {
       <span className={`${dot} bottom-3 left-3`} />
       <span className={`${dot} bottom-3 right-3`} />
     </>
+  );
+}
+
+function SectionHead({ index, title }: { index: string; title: string }) {
+  return (
+    <div className="flex items-center gap-4">
+      <span className="font-mono text-xs text-neutral-300">{index}</span>
+      <h2 className="text-xs uppercase tracking-[0.25em] text-neutral-400">
+        {title}
+      </h2>
+      <span className="h-px flex-1 bg-black/[0.07]" />
+    </div>
   );
 }
 
@@ -102,7 +115,9 @@ export default function Home() {
         }}
       />
 
-      <div className="relative mx-auto max-w-3xl px-6 pb-28 pt-8">
+      <DustBackdrop />
+
+      <div className="relative z-10 mx-auto max-w-3xl px-6 pb-28 pt-8">
         <nav className="sticky top-6 z-20 mx-auto flex w-fit items-center gap-1 rounded-2xl border border-black/[0.06] bg-white/70 p-1.5 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.5)] backdrop-blur-xl">
           <a
             href="#work"
@@ -168,9 +183,7 @@ export default function Home() {
         </header>
 
         <section id="work" className="mt-24 scroll-mt-24">
-          <h2 className="text-xs uppercase tracking-[0.25em] text-neutral-400">
-            Selected work
-          </h2>
+          <SectionHead index="01" title="Selected work" />
 
           <div className="mt-8 space-y-6">
             {featured.map((p) => (
@@ -180,9 +193,7 @@ export default function Home() {
         </section>
 
         <section className="mt-20">
-          <h2 className="text-xs uppercase tracking-[0.25em] text-neutral-400">
-            Also built
-          </h2>
+          <SectionHead index="02" title="Also built" />
 
           <ul className="mt-6 divide-y divide-black/[0.06] border-y border-black/[0.06]">
             {otherProjects.map((p) => {
@@ -218,9 +229,7 @@ export default function Home() {
         </section>
 
         <section id="stack" className="mt-20 scroll-mt-24">
-          <h2 className="text-xs uppercase tracking-[0.25em] text-neutral-400">
-            Stack
-          </h2>
+          <SectionHead index="03" title="Stack" />
           <dl className="mt-6 divide-y divide-black/[0.06] border-y border-black/[0.06]">
             {skillGroups.map((g) => (
               <div
