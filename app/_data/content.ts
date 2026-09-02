@@ -69,6 +69,7 @@ export const featured: Project[] = [
       "Poetry platform hosting 12k+ poems, with search, collections and a writer community.",
     stack: "Next.js · MongoDB · Tailwind",
     status: "Live",
+    href: "https://verso.watchup.site",
     image: "/verso.png",
   },
   {
@@ -77,6 +78,7 @@ export const featured: Project[] = [
       "An all-in-one web3 RAD system — the building blocks for shipping on-chain products fast.",
     stack: "Web3 · TypeScript",
     status: "In progress",
+    href: "https://omnikit.watchup.site",
     image: "/omnikit.png",
   },
 ];
@@ -85,14 +87,14 @@ export const featured: Project[] = [
 export const otherProjects: Project[] = [
   {
     name: "Clona",
-    blurb: "Backend engineering — May 2026 to present.",
+    blurb: "Backend engineering — May 2026 to present. In development.",
     stack: "Backend",
-    status: "Current",
+    status: "In development",
   },
   {
     name: "Ripplebids · Ripplevids · Rippletrades",
     blurb:
-      "An intertwined crypto ecosystem — a bidding marketplace, a short-form video platform and a trading surface over one shared account and wallet layer. Past work; no longer involved.",
+      "An intertwined crypto ecosystem — a bidding marketplace, a short-form video platform and a trading surface over one shared account and wallet layer. Since rebranded as Ripple-Verse; past work, no longer involved.",
     stack: "React Native · Node.js · AWS",
     status: "Past work",
   },
@@ -100,7 +102,7 @@ export const otherProjects: Project[] = [
     name: "BlockCred",
     blurb: "A credential management system built on the Sui blockchain.",
     stack: "Sui · React · Web3",
-    status: "In progress",
+    status: "In development",
   },
   {
     name: "Creative Learning System",
@@ -112,7 +114,7 @@ export const otherProjects: Project[] = [
   {
     name: "Keyperion Softphone",
     blurb:
-      "Private company communication platform facilitating secure calls and messages.",
+      "Private company communication platform facilitating secure calls and messages. Internal app — no public URL.",
     stack: "WebRTC · .NET",
     status: "Shipped",
   },
