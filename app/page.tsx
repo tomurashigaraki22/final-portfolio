@@ -14,6 +14,7 @@ const pane =
 
 function Corners() {
   const dot = "absolute h-2 w-2 rounded-full bg-black/10";
+  console.log("MAINAWdnAWd AWDAWDAWd")
   return (
     <>
       <span className={`${dot} left-3 top-3`} />
