@@ -90,15 +90,30 @@ function FeaturedRow({ p, flip }: { p: Project; flip: boolean }) {
     >
       <div className={`${pane} relative p-3 ${flip ? "lg:order-2" : ""}`}>
         <Corners />
-        <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-neutral-50">
-          <Image
-            src={p.image!}
-            alt={`${p.name} screenshot`}
-            width={1916}
-            height={955}
-            className="w-full transition duration-500 group-hover:scale-[1.015]"
-          />
-        </div>
+
+        {/* Browser chrome, so a screenshot reads as a shipped site. */}
+        <figure className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white">
+          <div className="flex items-center gap-2 border-b border-black/[0.06] bg-neutral-50/80 px-3 py-2.5">
+            <span className="flex gap-1.5">
+              <i className="h-2 w-2 rounded-full bg-black/10" />
+              <i className="h-2 w-2 rounded-full bg-black/10" />
+              <i className="h-2 w-2 rounded-full bg-black/10" />
+            </span>
+            <span className="ml-1 flex-1 truncate rounded-md bg-white px-2.5 py-1 text-center font-mono text-[10px] text-neutral-400 ring-1 ring-black/[0.05]">
+              {p.href ? p.href.replace("https://", "") : p.name.toLowerCase()}
+            </span>
+          </div>
+
+          <div className="overflow-hidden bg-neutral-50">
+            <Image
+              src={p.image!}
+              alt={`${p.name} screenshot`}
+              placeholder="blur"
+              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, (min-width: 640px) 90vw, 100vw"
+              className="w-full transition duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+        </figure>
       </div>
 
       <div className={flip ? "lg:order-1 lg:pr-4" : "lg:pl-4"}>
@@ -125,8 +140,8 @@ function FeaturedRow({ p, flip }: { p: Project; flip: boolean }) {
         </div>
 
         {p.href && (
-          <p className="mt-7 font-mono text-xs text-neutral-400 group-hover:text-neutral-700">
-            {p.href.replace("https://", "")} ↗
+          <p className="mt-7 inline-flex items-center gap-2 border-b border-transparent pb-0.5 font-mono text-xs text-neutral-400 transition group-hover:border-neutral-300 group-hover:text-neutral-800">
+            Visit site ↗
           </p>
         )}
       </div>
@@ -190,9 +205,9 @@ export default function Home() {
             <Image
               src={profile.avatar}
               alt={profile.name}
-              width={400}
-              height={400}
               priority
+              placeholder="blur"
+              sizes="80px"
               className="h-20 w-20 rounded-full border border-black/[0.06] object-cover shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]"
             />
 

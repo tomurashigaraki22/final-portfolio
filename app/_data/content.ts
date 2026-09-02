@@ -1,9 +1,19 @@
+import type { StaticImageData } from "next/image";
+
+// Imported rather than referenced by path: Next reads the real dimensions at
+// build time and generates a blur placeholder for each one.
+import avatarImg from "../../public/toms.jpg";
+import watchupImg from "../../public/watchup.png";
+import worldstreetImg from "../../public/worldstreet.png";
+import versoImg from "../../public/verso.png";
+import omnikitImg from "../../public/omnikit.png";
+
 export const profile = {
   name: "Tomiwa Raphael",
   handle: "devtomiwa",
   role: "Fullstack & Blockchain Engineer",
   years: "8+",
-  avatar: "/toms.jpg",
+  avatar: avatarImg,
   tagline: "Building production systems that scale — across web, mobile and chain.",
   bio: "Software engineer with 8+ years shipping production systems across web, mobile and blockchain. Based in Lagos, Nigeria. I care about architecture, performance and code that stays resilient under load.",
   location: "Lagos, Nigeria",
@@ -40,7 +50,7 @@ export type Project = {
   stack: string;
   status: string;
   href?: string;
-  image?: string;
+  image?: StaticImageData;
 };
 
 /** Projects with a screenshot — shown large. */
@@ -52,7 +62,7 @@ export const featured: Project[] = [
     stack: "Node.js · React · WebSocket",
     status: "Live",
     href: "https://watchup.site",
-    image: "/watchup.png",
+    image: watchupImg,
   },
   {
     name: "WorldStreetGold",
@@ -61,7 +71,7 @@ export const featured: Project[] = [
     stack: "Hyperliquid · Node.js · Solana · Ethereum · Arbitrum",
     status: "Live",
     href: "https://worldstreetgold.com",
-    image: "/worldstreet.png",
+    image: worldstreetImg,
   },
   {
     name: "Verso",
@@ -70,7 +80,7 @@ export const featured: Project[] = [
     stack: "Next.js · MongoDB · Tailwind",
     status: "Live",
     href: "https://verso.watchup.site",
-    image: "/verso.png",
+    image: versoImg,
   },
   {
     name: "Omnikit",
@@ -79,7 +89,7 @@ export const featured: Project[] = [
     stack: "Web3 · TypeScript",
     status: "In progress",
     href: "https://omnikit.watchup.site",
-    image: "/omnikit.png",
+    image: omnikitImg,
   },
 ];
 
