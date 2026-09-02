@@ -3,7 +3,7 @@ export const profile = {
   handle: "devtomiwa",
   role: "Fullstack & Blockchain Engineer",
   years: "8+",
-  avatar: "/toms.jpeg",
+  avatar: "/toms.jpg",
   tagline: "Building production systems that scale — across web, mobile and chain.",
   bio: "Software engineer with 8+ years shipping production systems across web, mobile and blockchain. Based in Lagos, Nigeria. I care about architecture, performance and code that stays resilient under load.",
   location: "Lagos, Nigeria",

@@ -153,8 +153,8 @@ export default function Home() {
           <Image
             src={profile.avatar}
             alt={profile.name}
-            width={1080}
-            height={804}
+            width={400}
+            height={400}
             priority
             className="h-20 w-20 rounded-full border border-black/[0.06] object-cover shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]"
           />
