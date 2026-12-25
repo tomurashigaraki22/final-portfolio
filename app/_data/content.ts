@@ -111,7 +111,7 @@ export const featured: Project[] = [
   {
     name: "Intertrain Chain",
     blurb:
-      "WorldStreet's own Layer 1 blockchain, with fast finality, native tokens and support for Ethereum tooling. I built the first version, then contributed the smart-contract platform and an on-chain token launchpad.",
+      "WorldStreet's own Layer 1 blockchain, with fast finality, native tokens and support for Ethereum tooling. I built all of it: the chain itself, the smart-contract platform, the token launchpad, the explorer and the wallets.",
     stack: "Rust · EVM · Ed25519",
     status: "Live",
     image: intertrainImg,
