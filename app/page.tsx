@@ -14,7 +14,6 @@ const pane =
 
 function Corners() {
   const dot = "absolute h-2 w-2 rounded-full bg-black/10";
-  console.log("MAINAWdnAWd AWDAWDAWd")
   return (
     <>
       <span className={`${dot} left-3 top-3`} />
@@ -94,7 +93,7 @@ function FeaturedRow({ p, flip }: { p: Project; flip: boolean }) {
 
         {/* Browser chrome, so a screenshot reads as a shipped site. */}
         <figure className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white">
-          <div className="flex items-center gap-2 border-b border-black/[0.06] bg-neutral-50/80 px-3 py-2.5">
+          {!p.mobile && <div className="flex items-center gap-2 border-b border-black/[0.06] bg-neutral-50/80 px-3 py-2.5">
             <span className="flex gap-1.5">
               <i className="h-2 w-2 rounded-full bg-black/10" />
               <i className="h-2 w-2 rounded-full bg-black/10" />
@@ -103,7 +102,7 @@ function FeaturedRow({ p, flip }: { p: Project; flip: boolean }) {
             <span className="ml-1 flex-1 truncate rounded-md bg-white px-2.5 py-1 text-center font-mono text-[10px] text-neutral-400 ring-1 ring-black/[0.05]">
               {p.href ? p.href.replace("https://", "") : p.name.toLowerCase()}
             </span>
-          </div>
+          </div>}
 
           <div className="overflow-hidden bg-neutral-50">
             <Image
@@ -250,9 +249,9 @@ export default function Home() {
               </div>
 
               {[
-                { k: "Now", v: "WatchUp · Omnikit" },
+                { k: "Now", v: "WatchUp · WorldStreet" },
                 { k: "Focus", v: "Fullstack · Blockchain" },
-                { k: "Chains", v: "Solana · Ethereum · Sui · WAXP" },
+                { k: "Chains", v: "Solana · EVM · Sui · TON" },
                 { k: "Based", v: profile.location },
                 { k: "Experience", v: `${profile.years} years` },
               ].map((r) => (

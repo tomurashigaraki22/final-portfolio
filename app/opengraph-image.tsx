@@ -162,7 +162,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          {featured.map((p) => (
+          {featured.slice(0, 3).map((p) => (
             <div
               key={p.name}
               style={{
