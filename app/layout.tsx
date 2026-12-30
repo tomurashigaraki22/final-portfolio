@@ -1,9 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const sans = Geist({ variable: "--font-geist", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Satoshi, from WatchUp's own brand files.
+const satoshi = localFont({
+  variable: "--font-satoshi",
+  src: [
+    { path: "./_city/fonts/Satoshi-Medium.otf", weight: "500" },
+    { path: "./_city/fonts/Satoshi-Bold.otf", weight: "700" },
+  ],
+});
 
 const title = "Tomiwa Raphael — Fullstack & Blockchain Engineer";
 const description =
@@ -30,13 +36,13 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#fafaf9" };
+export const viewport: Viewport = { themeColor: "#080a0a" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable} antialiased`}
+      className={`${satoshi.variable} antialiased`}
     >
       <body>{children}</body>
     </html>
