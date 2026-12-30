@@ -389,8 +389,12 @@ export class City {
       this.hiddenInProbe.push(g);
     }
     // Prepare every material now, so nothing stutters the first time it is seen.
-    this.r.compileAsync(this.scene, this.cam).catch(() => {});
-    this.coming = [...this.people];
+    // The rehearsal waits for that, or it would force the work to happen at once.
+    // Aimed at a buffer, because shaders for the screen itself are a different build.
+    this.r.setRenderTarget(this.nook);
+    const ready = this.r.compileAsync(this.scene, this.cam).catch(() => {});
+    this.r.setRenderTarget(null);
+    ready.then(() => (this.coming = [...this.people]));
     if (this.still) this.frame(0);
   }
 
