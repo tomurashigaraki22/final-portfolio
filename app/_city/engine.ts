@@ -1,8 +1,8 @@
 import {
-  BackSide, BufferAttribute, BufferGeometry, CanvasTexture, Color, CubeCamera, CylinderGeometry, DepthTexture, ExtrudeGeometry, GLSL3, Group, HalfFloatType,
+  BackSide, BufferAttribute, BufferGeometry, CanvasTexture, Color, CubeCamera, CylinderGeometry, DepthTexture, ExtrudeGeometry, GLSL3, Group, HalfFloatType, ImageLoader,
   AdditiveBlending, InstancedBufferAttribute, InstancedBufferGeometry, LessEqualCompare, LessEqualDepth, LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, NearestFilter, NoToneMapping,
-  OrthographicCamera, Path, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Shape, ShapeGeometry, Sphere, SphereGeometry, SRGBColorSpace, TextureLoader, UnsignedByteType, UnsignedIntType, Vector2,
-  Vector3, Vector4, WebGLCubeRenderTarget, WebGLRenderer, WebGLRenderTarget, type IUniform, type Object3D, type PerspectiveCamera as PCam, type Texture,
+  OrthographicCamera, Path, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Shape, ShapeGeometry, Sphere, SphereGeometry, SRGBColorSpace, UnsignedByteType, UnsignedIntType, Vector2,
+  Vector3, Vector4, WebGLCubeRenderTarget, WebGLRenderer, WebGLRenderTarget, type IUniform, type Object3D, type PerspectiveCamera as PCam, Texture,
 } from "three";
 import { OWL_BODY, OWL_PUPILS } from "./owl";
 import { beamFrag, beamVert, bokehFrag, cityFrag, cityVert, depthFrag, depthVert, downFrag, finalFrag, owlFrag, prefilterFrag, quadVert, screenFrag, screenVert, skyFrag, skyVert, upFrag } from "./shaders";
@@ -130,6 +130,8 @@ export class City {
     this.r.autoClear = true;
     this.r.shadowMap.enabled = false;
     this.r.info.autoReset = false;
+    // Asking the graphics card for shader errors makes the page wait for it.
+    this.r.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
 
     const res = this.small ? 1024 : 2048;
     for (let i = 0; i < 3; i++) {
@@ -285,6 +287,33 @@ export class City {
   }
 
   /** People waiting to cross, each lit by their own phone. */
+  /** Decoded away from the page, so a big picture never holds up a frame. */
+  private picture(src: string, sharpness: number, widest = 1600) {
+    const t = new Texture();
+    t.colorSpace = SRGBColorSpace;
+    t.anisotropy = sharpness;
+    const show = (image: ImageBitmap | HTMLImageElement, flipY: boolean) => {
+      if (this.dead) return;
+      t.image = image;
+      t.flipY = flipY;
+      if (!this.still) return void this.fresh.push(t);
+      t.needsUpdate = true;
+      this.frame(0);
+    };
+    fetch(src)
+      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(src))))
+      .then(async (blob) => {
+        const as: ImageBitmapOptions = { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" };
+        const full = await createImageBitmap(blob, as);
+        if (full.width <= widest) return full;
+        full.close();
+        return createImageBitmap(blob, { ...as, resizeWidth: widest, resizeQuality: "high" });
+      })
+      .then((image) => show(image, false))
+      .catch(() => new ImageLoader().load(src, (image) => show(image, true)));
+    return t;
+  }
+
   private async crossing(look: Look) {
     // Packed by scripts/people.mjs: every stream is stored as differences, then gzipped.
     const res = await fetch("/city/people.gz").catch(() => null);
@@ -338,16 +367,10 @@ export class City {
       g.setIndex(new BufferAttribute(ix, 1));
       shapes.push(g);
       // Unpack one at a time, so the page never stops to do it.
-      await new Promise((ok) => setTimeout(ok));
+      await new Promise((ok) => setTimeout(ok, 24));
       if (this.dead) return;
     }
-    const load = new TextureLoader();
-    const tex = [look.screens.wallet, look.screens.send].map((src) => {
-      const t = load.load(src);
-      t.colorSpace = SRGBColorSpace;
-      t.anisotropy = 16;
-      return t;
-    });
+    const tex = [look.screens.wallet, look.screens.send].map((src) => this.picture(src, 16));
     const slab = (w: number, h: number, r: number) => {
       const s = new Shape();
       s.moveTo(-w + r, -h).lineTo(w - r, -h).absarc(w - r, -h + r, r, -Math.PI / 2, 0).lineTo(w, h - r).absarc(w - r, h - r, r, 0, Math.PI / 2).lineTo(-w + r, h).absarc(-w + r, h - r, r, Math.PI / 2, Math.PI).lineTo(-w, -h + r).absarc(-w + r, -h + r, r, Math.PI, Math.PI * 1.5);
@@ -400,6 +423,12 @@ export class City {
 
   /** Draw each person once, out of sight, so the first real sight of them costs nothing. */
   private rehearse() {
+    // Pictures first, one a frame.
+    const t = this.fresh.shift();
+    if (t) {
+      t.needsUpdate = true;
+      return this.r.initTexture(t);
+    }
     const g = this.coming.pop();
     if (!g) return;
     const eye = new PerspectiveCamera(60, 1, 0.01, 10);
@@ -415,13 +444,7 @@ export class City {
 
   /** Real product screens, hung on the buildings. */
   private boards(look: Look) {
-    const load = new TextureLoader();
-    const tex = (src: string) => {
-      const t = load.load(src);
-      t.colorSpace = SRGBColorSpace;
-      t.anisotropy = 8;
-      return t;
-    };
+    const tex = (src: string) => this.picture(src, 8);
     const frame = this.mat(cityVert, cityFrag);
     const board = (map: Texture, x: number, y: number, z: number, w: number, h: number, crop: number, id: string, gain = 1.7, alpha = 0) => {
       const on = (this.screenOn[id] ??= { value: 1 });
@@ -572,6 +595,8 @@ export class City {
   private bias = new Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
   /** People still waiting for their first, unseen drawing. */
   private coming: Object3D[] = [];
+  /** Pictures that have arrived but are not on the graphics card yet. */
+  private fresh: Texture[] = [];
   private nook = new WebGLRenderTarget(8, 8, { type: HalfFloatType });
   private near(o: Object3D) {
     return o.position.distanceTo(this.cam.position) < 70;
