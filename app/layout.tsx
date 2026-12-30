@@ -6,8 +6,8 @@ import "./globals.css";
 const satoshi = localFont({
   variable: "--font-satoshi",
   src: [
-    { path: "./_city/fonts/Satoshi-Medium.otf", weight: "500" },
-    { path: "./_city/fonts/Satoshi-Bold.otf", weight: "700" },
+    { path: "./_solid/fonts/Satoshi-Medium.otf", weight: "500" },
+    { path: "./_solid/fonts/Satoshi-Bold.otf", weight: "700" },
   ],
 });
 
@@ -36,14 +36,19 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#080a0a" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${satoshi.variable} antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Set before the first paint, so the page never shows its plain version first. */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("wire")' }} />
+      </head>
       <body>{children}</body>
     </html>
   );
