@@ -25,11 +25,11 @@ export const profile = {
   location: "Port Harcourt, Nigeria",
   email: "devtomiwa9@gmail.com",
   altEmail: "devtomiwa@watchup.space",
-  phone: "+234 810 904 6326",
+  phone: "+234 704 312 7894",
   links: [
     { label: "GitHub", href: "https://github.com/tomurashigaraki22" },
     { label: "Telegram", href: "https://t.me/dev_tomiwa" },
-    { label: "WhatsApp", href: "https://wa.me/2348109046326" },
+    { label: "WhatsApp", href: "https://wa.me/2347043127894" },
     { label: "Email", href: "mailto:devtomiwa9@gmail.com" },
   ],
 };
