@@ -29,7 +29,7 @@ export const profile = {
   links: [
     { label: "GitHub", href: "https://github.com/tomurashigaraki22" },
     { label: "Telegram", href: "https://t.me/dev_tomiwa" },
-    { label: "WhatsApp", href: "https://wa.me/2347043127894" },
+    { label: "WhatsApp", href: "https://wa.me/2347044831729" },
     { label: "Email", href: "mailto:devtomiwa9@gmail.com" },
   ],
 };
